@@ -8,7 +8,7 @@ sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule require
 EOF
 
 echo "Attempting to produce to audit.tenant-acme.events as tenant-globex..."
-docker compose exec -T kafka bash -c "echo '{\"msg\":\"test\"}' | /opt/bitnami/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka:9092 --request-required-acks 1 --producer.config /tmp/globex.properties --topic audit.tenant-acme.events"
+docker compose exec -T kafka bash -c "echo '{\"msg\":\"test\"}' | kafka-console-producer --bootstrap-server kafka:9092 --request-required-acks 1 --producer.config /tmp/globex.properties --topic audit.tenant-acme.events"
 
 EXIT_CODE=$?
 echo "Exit code: $EXIT_CODE"
